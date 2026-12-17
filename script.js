@@ -219,4 +219,26 @@ document.addEventListener("DOMContentLoaded", () => {
       applyLanguage(btn.getAttribute("data-lang"));
     });
   });
+
+  // GoatCounter click-event tracking (visitas já são registradas automaticamente)
+  function trackEvent(path, title) {
+    if (window.goatcounter && typeof window.goatcounter.count === "function") {
+      window.goatcounter.count({ path, title, event: true });
+    }
+  }
+
+  const primaryAmazon = document.getElementById("primary-amazon-cta");
+  if (primaryAmazon) {
+    primaryAmazon.addEventListener("click", () => trackEvent("click-amazon-topo", "Clique Amazon (Topo)"));
+  }
+  const secondaryAmazon = document.getElementById("secondary-amazon-cta");
+  if (secondaryAmazon) {
+    secondaryAmazon.addEventListener("click", () => trackEvent("click-amazon-fim-capitulo", "Clique Amazon (Fim do Capítulo)"));
+  }
+  document.querySelectorAll(".edition-links a").forEach((link) => {
+    link.addEventListener("click", () => trackEvent("click-amazon-edicoes", "Clique Amazon (Edições)"));
+  });
+  document.querySelectorAll('a[href="#amostra"]').forEach((link) => {
+    link.addEventListener("click", () => trackEvent("click-ler-amostra", "Clique Ler Trecho Grátis"));
+  });
 });
